@@ -138,7 +138,7 @@
       <span class="nav-brand-text">utsav<span>1o1</span></span>
     </a>
     <a href="index.html#about" class="nav-link" aria-label="About"><i class="fas fa-user"></i> <span>About</span></a>
-    <a href="index.html#experience" class="nav-link" aria-label="Experience"><i class="fas fa-building"></i> <span>Experience</span></a>
+    <a href="research.html" class="nav-link" aria-label="Research"><i class="fas fa-flask"></i> <span>Research</span></a>
     <a href="cv.html" class="nav-link" aria-label="CV"><i class="fas fa-file-lines"></i> <span>CV</span></a>
     <a href="certificates.html" class="nav-link" aria-label="Certificates"><i class="fas fa-award"></i> <span>Certificates</span></a>
     <a href="projects.html" class="nav-link" aria-label="Projects"><i class="fas fa-layer-group"></i> <span>Projects</span></a>
@@ -158,23 +158,23 @@
           <div class="blog-hero-text">
             <span class="section-label">Notes &amp; guides</span>
             <h1>The <em>build log</em></h1>
-            <p>Practical write-ups on WordPress, Laravel, servers and freelancing, from client projects and life as a developer in St. John's.</p>
+            <p>Practical write-ups on AI and machine learning, Laravel (now in PHP, Rust and Go) and servers, from my research, client projects and life as a developer in St. John's.</p>
           </div>
         </div>
       </div>
     </header>
 
     <section class="container" aria-label="Featured article">
-      <a class="featured" href="blog/php2shell-critical-php-vulnerabilities.html">
+      <a class="featured" href="blog/ai-model-genealogy.html">
         <picture>
-          <source type="image/webp" srcset="img/blog/php2shell.webp">
-          <img src="img/blog/php2shell.jpg" alt="" width="1200" height="630">
+          <source type="image/webp" srcset="img/blog/ai-model-genealogy.webp">
+          <img src="img/blog/ai-model-genealogy.jpg" alt="" width="1200" height="630">
         </picture>
         <div class="featured-body">
-          <span class="featured-kicker">Latest · Security</span>
-          <h2>PHP2Shell: The Two Critical PHP Vulnerabilities of October 2026 and How to Fix Them</h2>
-          <p>CVE-2026-109618 and CVE-2026-109619 let attackers run code on PHP servers without logging in. What the two flaws are, why they matter for most of the web, and the exact steps to patch, mitigate and check for compromise.</p>
-          <span class="meta"><time datetime="2026-11-01">November 1, 2026</time> · Read article →</span>
+          <span class="featured-kicker">Latest · AI / ML research</span>
+          <h2>What 923,000 Hugging Face Models Reveal About How AI Gets Built</h2>
+          <p>A network study of the Hugging Face Hub: 923,370 models and 911,788 fine-tune, adapter, quantisation and merge links. Preferential attachment, bot farms, a one-week attention half-life and a fast-concentrating ecosystem.</p>
+          <span class="meta"><time datetime="2026-12-11">December 11, 2026</time> · Read article →</span>
         </div>
       </a>
     </section>
@@ -183,6 +183,57 @@
       <div class="container">
         <div class="chips" role="group" aria-label="Filter by topic"><button class="chip active" data-cat="all" type="button">All</button><button class="chip" data-cat="Security" type="button">Security</button><button class="chip" data-cat="Career" type="button">Career</button><button class="chip" data-cat="Case Study" type="button">Case Study</button><button class="chip" data-cat="Laravel" type="button">Laravel</button><button class="chip" data-cat="DevOps" type="button">DevOps</button><button class="chip" data-cat="Freelancing" type="button">Freelancing</button><button class="chip" data-cat="WordPress" type="button">WordPress</button><button class="chip" data-cat="E-Commerce" type="button">E-Commerce</button><button class="chip" data-cat="Python" type="button">Python</button></div>
         <div class="blog-grid">
+        <article class="blog-card" data-cat="Laravel">
+          <a class="blog-card-image" href="blog/laravel-rust-and-laravel-go.html" tabindex="-1" aria-hidden="true">
+            <picture>
+              <source type="image/webp" srcset="img/blog/laravel-rust-and-laravel-go.webp">
+              <img src="img/blog/laravel-rust-and-laravel-go.jpg" alt="" width="1200" height="630" loading="lazy">
+            </picture>
+          </a>
+          <div class="blog-card-content">
+            <div class="blog-card-meta">
+              <span class="blog-card-category">Laravel</span>
+              <time class="blog-card-date" datetime="2026-12-11">December 11, 2026</time>
+            </div>
+            <h3 class="blog-card-title"><a href="blog/laravel-rust-and-laravel-go.html">Laravel Is Not Just PHP Anymore: A First Look at Laravel Rust and Laravel Go</a></h3>
+            <p class="blog-card-excerpt">Laravel now ships full-stack frameworks for Rust and Go. What the two betas are, routing, validation and queues side by side, the official benchmark numbers, and which one a Laravel team should try first.</p>
+            <a href="blog/laravel-rust-and-laravel-go.html" class="blog-card-readmore">Read article <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="blog-card" data-cat="Laravel">
+          <a class="blog-card-image" href="blog/laravel-llm-features.html" tabindex="-1" aria-hidden="true">
+            <picture>
+              <source type="image/webp" srcset="img/blog/laravel-llm-features.webp">
+              <img src="img/blog/laravel-llm-features.jpg" alt="" width="1200" height="630" loading="lazy">
+            </picture>
+          </a>
+          <div class="blog-card-content">
+            <div class="blog-card-meta">
+              <span class="blog-card-category">Laravel</span>
+              <time class="blog-card-date" datetime="2026-12-11">December 11, 2026</time>
+            </div>
+            <h3 class="blog-card-title"><a href="blog/laravel-llm-features.html">LLM Features in Laravel That Don&#x27;t Break on a Bad Day</a></h3>
+            <p class="blog-card-excerpt">A production pattern for AI features in Laravel: queued jobs, retries with backoff, shared rate limits, validated JSON output, content-hash caching and tests with Http::fake().</p>
+            <a href="blog/laravel-llm-features.html" class="blog-card-readmore">Read article <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="blog-card" data-cat="Security">
+          <a class="blog-card-image" href="blog/php2shell-critical-php-vulnerabilities.html" tabindex="-1" aria-hidden="true">
+            <picture>
+              <source type="image/webp" srcset="img/blog/php2shell.webp">
+              <img src="img/blog/php2shell.jpg" alt="" width="1200" height="630" loading="lazy">
+            </picture>
+          </a>
+          <div class="blog-card-content">
+            <div class="blog-card-meta">
+              <span class="blog-card-category">Security</span>
+              <time class="blog-card-date" datetime="2026-11-01">November 1, 2026</time>
+            </div>
+            <h3 class="blog-card-title"><a href="blog/php2shell-critical-php-vulnerabilities.html">PHP2Shell: The Two Critical PHP Vulnerabilities of October 2026 and How to Fix Them</a></h3>
+            <p class="blog-card-excerpt">CVE-2026-109618 and CVE-2026-109619 let attackers run code on PHP servers without logging in. What the two flaws are, why they matter for most of the web, and the exact steps to patch, mitigate and check for compromise.</p>
+            <a href="blog/php2shell-critical-php-vulnerabilities.html" class="blog-card-readmore">Read article <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
         <article class="blog-card" data-cat="Career">
           <a class="blog-card-image" href="blog/nepal-to-newfoundland.html" tabindex="-1" aria-hidden="true">
             <picture>

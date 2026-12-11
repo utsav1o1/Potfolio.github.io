@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Utsav Karki">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#1A3C34">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Utsav Karki | Blog" href="https://utsavkarki.com.np/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Laravel Is Not Just PHP Anymore: A First Look at Laravel Rust and Laravel Go | Utsav Karki</title>
+  <meta name="description" content="Laravel now ships full-stack frameworks for Rust and Go. What the two betas are, routing, validation and queues side by side, the official benchmark numbers, and which one a Laravel team should try first.">
+  <link rel="canonical" href="https://utsavkarki.com.np/blog/laravel-rust-and-laravel-go.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Utsav Karki">
+  <meta property="og:title" content="Laravel Is Not Just PHP Anymore: A First Look at Laravel Rust and Laravel Go">
+  <meta property="og:description" content="Laravel now ships full-stack frameworks for Rust and Go. What the two betas are, routing, validation and queues side by side, the official benchmark numbers, and which one a Laravel team should try first.">
+  <meta property="og:url" content="https://utsavkarki.com.np/blog/laravel-rust-and-laravel-go.html">
+  <meta property="og:image" content="https://utsavkarki.com.np/img/blog/laravel-rust-and-laravel-go.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:author" content="Utsav Karki">
+  <meta property="article:section" content="Laravel">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Laravel Is Not Just PHP Anymore: A First Look at Laravel Rust and Laravel Go">
+  <meta name="twitter:description" content="Laravel now ships full-stack frameworks for Rust and Go. What the two betas are, routing, validation and queues side by side, the official benchmark numbers, and which one a Laravel team should try first.">
+  <meta name="twitter:image" content="https://utsavkarki.com.np/img/blog/laravel-rust-and-laravel-go.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Laravel Is Not Just PHP Anymore: A First Look at Laravel Rust and Laravel Go", "description": "Laravel now ships full-stack frameworks for Rust and Go. What the two betas are, routing, validation and queues side by side, the official benchmark numbers, and which one a Laravel team should try first.", "image": "https://utsavkarki.com.np/img/blog/laravel-rust-and-laravel-go.jpg", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "mainEntityOfPage": "https://utsavkarki.com.np/blog/laravel-rust-and-laravel-go.html", "articleSection": "Laravel", "author": {"@type": "Person", "name": "Utsav Karki", "url": "https://utsavkarki.com.np/"}, "publisher": {"@type": "Person", "name": "Utsav Karki", "url": "https://utsavkarki.com.np/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://utsavkarki.com.np/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://utsavkarki.com.np/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Laravel Is Not Just PHP Anymore: A First Look at Laravel Rust and Laravel Go", "item": "https://utsavkarki.com.np/blog/laravel-rust-and-laravel-go.html"}]}]}</script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #1A3C34; --primary-light: #2E6B5E; --accent: #E07B39;
+      --bg: #F7F5F0; --bg2: #EDEAE3; --card: #FFFFFF;
+      --text: #1C1917; --text2: #57534E; --text3: #8A847F; --border: #D6D3CC;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7;
+      background-image: linear-gradient(rgba(26, 60, 52, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(26, 60, 52, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+    .nav {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(214, 211, 204, 0.8); border-radius: 99px;
+      padding: 6px 8px; display: flex; align-items: center; gap: 2px; z-index: 1000;
+      box-shadow: 0 8px 32px rgba(28, 25, 23, 0.12);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; text-decoration: none; border-right: 1px solid var(--border); margin-right: 6px; }
+    .nav-brand-mark { width: 32px; height: 32px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem; color: white; }
+    .nav-brand-text { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .nav-brand-text span { color: var(--accent); font-weight: 700; }
+    .nav-link { display: flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 500; color: var(--text2); text-decoration: none; transition: all 0.18s; white-space: nowrap; }
+    .nav-link:hover { background: var(--bg2); color: var(--primary); }
+    .nav-link.active { background: var(--primary); color: #fff; }
+    .nav-link--cta { background: var(--accent); color: #fff !important; padding: 9px 18px; margin-left: 4px; font-weight: 600; }
+    .footer { background: var(--card); border-top: 1px solid var(--border); padding: 32px 0 110px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer p { color: var(--text2); font-size: 0.88rem; }
+    .footer-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .footer-links a { color: var(--text2); text-decoration: none; font-size: 0.88rem; }
+    .footer-links a:hover { color: var(--primary); }
+    @media (max-width: 768px) {
+      .nav { top: auto; bottom: 18px; max-width: calc(100vw - 24px); }
+      .nav-brand { padding: 6px 8px 6px 6px; margin-right: 2px; }
+      .nav-brand-text { display: none; }
+      .nav-link span { display: none; }
+      .nav-link { padding: 9px 11px; }
+    }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    .wide { max-width: 1040px; }
+    .crumbs { font-size: 0.82rem; color: var(--text3); margin-bottom: 18px; }
+    .crumbs a { color: var(--text2); text-decoration: none; }
+    .crumbs a:hover { color: var(--primary); }
+    .article-header { padding: 130px 0 32px; text-align: center; }
+    .article-meta { display: flex; gap: 14px; justify-content: center; align-items: center; margin-bottom: 18px; flex-wrap: wrap; font-size: 0.85rem; color: var(--text3); }
+    .article-category { font-size: 0.75rem; background: var(--primary); color: #fff; padding: 4px 12px; border-radius: 20px; font-weight: 600; }
+    .article-header h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin-bottom: 18px; line-height: 1.15; }
+    .article-header .lead { font-size: 1.12rem; color: var(--text2); max-width: 640px; margin: 0 auto; }
+    .article-cover { margin: 8px auto 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(28, 25, 23, 0.12); }
+    .article-cover img { width: 100%; height: auto; }
+    .article-content { padding: 48px 0 40px; }
+    .article-content h2 { font-size: 1.85rem; margin: 44px 0 16px; color: var(--text); }
+    .article-content h3 { font-size: 1.3rem; margin: 28px 0 12px; color: var(--text); }
+    .article-content p { margin-bottom: 18px; color: var(--text2); font-size: 1.05rem; }
+    .article-content ul, .article-content ol { margin: 16px 0 22px; padding-left: 26px; color: var(--text2); font-size: 1.02rem; }
+    .article-content li { margin-bottom: 8px; }
+    .article-content strong { color: var(--text); font-weight: 600; }
+    .article-content code { font-family: 'DM Mono', monospace; background: var(--bg2); padding: 2px 7px; border-radius: 4px; font-size: 0.88em; }
+    .article-content pre { background: #12261F; color: #E6ECE9; padding: 20px; border-radius: 12px; overflow-x: auto; margin: 20px 0 24px; font-family: 'DM Mono', monospace; font-size: 0.86rem; line-height: 1.6; }
+    .article-content pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+    .article-content blockquote { border-left: 4px solid var(--accent); background: var(--card); padding: 14px 20px; border-radius: 0 10px 10px 0; margin: 22px 0; color: var(--text2); }
+    .article-content a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+    .author-box { display: flex; gap: 18px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-top: 40px; }
+    .author-box img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: center 20%; flex-shrink: 0; }
+    .author-box h4 { font-size: 1rem; margin-bottom: 2px; }
+    .author-box p { font-size: 0.9rem; color: var(--text2); margin: 0; }
+    .share-section { margin-top: 28px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .share-section h4 { font-size: 0.9rem; margin-right: 6px; }
+    .share-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; color: var(--text2); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: all 0.2s; cursor: pointer; font-family: inherit; }
+    .share-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+    .related { padding: 30px 0 90px; }
+    .related h2 { font-size: 2rem; margin-bottom: 20px; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .related-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; text-decoration: none; color: var(--text); transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
+    .related-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .related-card img { aspect-ratio: 1200/630; object-fit: cover; width: 100%; height: auto; }
+    .related-cat { font-size: 0.7rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; padding: 14px 16px 2px; }
+    .related-title { font-weight: 600; font-size: 0.95rem; line-height: 1.4; padding: 0 16px 16px; }
+    @media (max-width: 768px) { .related-grid { grid-template-columns: 1fr; } .article-header { padding-top: 60px; } }
+  </style>
+  <link rel="stylesheet" href="../css/site-shell.css">
+</head>
+<body>
+  <nav class="nav" id="main-nav" aria-label="Main">
+    <a href="../index.html" class="nav-brand" aria-label="Utsav Karki, home">
+      <div class="nav-brand-mark">UK</div>
+      <span class="nav-brand-text">utsav<span>1o1</span></span>
+    </a>
+    <a href="../index.html#about" class="nav-link" aria-label="About"><i class="fas fa-user"></i> <span>About</span></a>
+    <a href="../research.html" class="nav-link" aria-label="Research"><i class="fas fa-flask"></i> <span>Research</span></a>
+    <a href="../cv.html" class="nav-link" aria-label="CV"><i class="fas fa-file-lines"></i> <span>CV</span></a>
+    <a href="../certificates.html" class="nav-link" aria-label="Certificates"><i class="fas fa-award"></i> <span>Certificates</span></a>
+    <a href="../projects.html" class="nav-link" aria-label="Projects"><i class="fas fa-layer-group"></i> <span>Projects</span></a>
+    <a href="../blog.html" class="nav-link active" aria-current="page" aria-label="Blog"><i class="fas fa-pen-nib"></i> <span>Blog</span></a>
+    <a href="../gallery.html" class="nav-link" aria-label="Gallery"><i class="fas fa-images"></i> <span>Gallery</span></a>
+    <a href="../index.html#contact" class="nav-link nav-link--cta" aria-label="Hire me"><i class="fas fa-paper-plane"></i> <span>Hire Me</span></a>
+  </nav>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <div class="container">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / Laravel</nav>
+          <div class="article-meta">
+            <span class="article-category">Laravel</span>
+            <time datetime="2026-12-11"><i class="far fa-calendar"></i> December 11, 2026</time>
+            <span><i class="far fa-clock"></i> 10 min read</span>
+          </div>
+          <h1>Laravel Is Not Just PHP Anymore: A First Look at Laravel Rust and Laravel Go</h1>
+          <p class="lead">Laravel now ships full-stack frameworks for Rust and Go. What the two betas are, routing, validation and queues side by side, the official benchmark numbers, and which one a Laravel team should try first.</p>
+        </div>
+      </header>
+
+      <div class="container wide">
+        <figure class="article-cover">
+          <picture>
+            <source type="image/webp" srcset="../img/blog/laravel-rust-and-laravel-go.webp">
+            <img src="../img/blog/laravel-rust-and-laravel-go.jpg" width="1200" height="630" alt="Cover: Laravel is not just PHP anymore, with Laravel Rust and Laravel Go code snippets" fetchpriority="high">
+          </picture>
+        </figure>
+      </div>
+
+      <div class="article-content">
+        <div class="container">
+          <!-- article-body -->
+<p>For fifteen years "Laravel" has meant one thing: a PHP framework. That changed this month. On <strong>1 December 2026</strong> Taylor Otwell released the first public beta of <strong>Laravel Rust</strong>, and the next day the team followed it with the first beta of <strong>Laravel Go</strong>.</p>
+<p>These are not PHP extensions or a faster runtime for your existing app. They are two new full-stack frameworks, written in idiomatic Rust and idiomatic Go, that bring Laravel's routing, validation, models, queues, mail, broadcasting and Inertia to those languages. I build most of my client work in Laravel, so I went through the announcements and docs for both. Here is what they are, what the code looks like next to Laravel PHP, and which one a Laravel developer should try first.</p>
+
+<blockquote>Both are in beta, and the docs are versioned 0.x. Laravel says it plans to call the Rust edition stable after about six to eight weeks of feedback. Everything below is based on the official announcements and docs as of mid-December 2026.</blockquote>
+
+<h2>First: nothing changes for PHP</h2>
+<p>This was the first question everyone asked, and Laravel answered it directly: "If you write PHP, nothing changes. Laravel PHP is fully maintained and supported." The same week brought new PHP packages too (Agent Kit and Converse, for building AI agents into Laravel apps). Neither announcement describes a migration path from a PHP app to Rust or Go, so think of these as new options for new projects or new services, not as an upgrade.</p>
+
+<h2>Getting started is the same for both</h2>
+<p>There is a new Laravel CLI that creates PHP, Rust and Go projects. On macOS and Linux:</p>
+<pre><code>curl -fsSL https://laravel.com/install.sh | sh</code></pre>
+<p>On Windows, in PowerShell:</p>
+<pre><code>powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"</code></pre>
+<p>Then create an app. <code>laravel new</code> asks which language you want, or you can pass <code>--rust</code> or <code>--go</code>:</p>
+<pre><code>laravel new example-app --rust     # or --go
+cd example-app
+laravel dev</code></pre>
+<p><code>laravel dev</code> starts the application, a queue worker and Vite in one command. You need <strong>Rust 1.99 or later</strong> for Laravel Rust and <strong>Go 1.27 or later</strong> for Laravel Go. New Go projects come preconfigured with TypeScript, Tailwind CSS and Vite.</p>
+
+<h2>Side by side: routing</h2>
+<p>If you know <code>routes/web.php</code>, both of these will look familiar. In Laravel Rust:</p>
+<pre><code>use laravel::prelude::*;
+
+pub fn routes(route: &amp;mut Router) {
+    route.get("/greeting", async || "Hello World");
+}</code></pre>
+<p>Larger endpoints move into handler modules under <code>src/http/handlers</code>, much like controllers:</p>
+<pre><code>use crate::http::handlers::users;
+
+pub fn routes(route: &amp;mut Router) {
+    route.get("/users", users::index);
+    route.get("/users/{user}", users::show);
+    route.post("/users", users::store);
+}</code></pre>
+<p>In Laravel Go, a route is a plain function that takes a request and returns a response:</p>
+<pre><code>package routes
+
+import (
+    "go.laravel.com/config"
+    "go.laravel.com/routing"
+    "go.laravel.com/web"
+)
+
+func Web(route *routing.Router, cfg *config.Config) {
+    route.Get("/greeting", func(r *web.Request) *web.Response {
+        return web.Text("Hello World")
+    })
+}</code></pre>
+<p>A detail I like in the Rust edition: URLs are generated from the handler itself (<code>route!(posts::show, &amp;post)</code>), so renaming a path or deleting a handler breaks the build instead of producing a 404 in production.</p>
+
+<h2>Side by side: validation</h2>
+<p>This is where the two languages differ most. Laravel Rust describes form input as a typed struct, with rules as attributes:</p>
+<pre><code>use laravel::prelude::*;
+
+use crate::models::Post;
+
+#[laravel::input(fills = Post)]
+#[validate(anyone)]
+pub struct StorePost {
+    #[validate(required, max_length(255), unique(Post::title))]
+    title: String,
+    #[validate(required)]
+    body: String,
+}</code></pre>
+<p>Two things are worth noticing. <code>fills = Post</code> makes the struct something you can save straight to a <code>Post</code> model, like a typed version of <code>$fillable</code>. And <code>#[validate(anyone)]</code> is not optional: every input struct must declare who may submit it (<code>anyone</code>, <code>authenticated</code> or a custom <code>authorize</code> function). Forgetting authorization, one of the most common bugs in real Laravel apps, becomes a compile error. Browsers get redirected back with errors and API clients get a 422, just like a PHP form request.</p>
+
+<h2>Side by side: queued jobs</h2>
+<p>Queues are where I spend a lot of time in PHP (see my post on <a href="laravel-llm-features.html">LLM features in Laravel</a>), so I was curious how they translate. A Laravel Rust job is a struct that derives <code>Queueable</code>, with a <code>handle</code> method in a <code>#[job]</code> block:</p>
+<pre><code>use laravel::queue::{Queueable, job};
+
+use crate::models::Podcast;
+
+#[derive(Queueable)]
+pub struct ProcessPodcast {
+    pub podcast_id: i64,
+}
+
+#[job]
+impl ProcessPodcast {
+    async fn handle(self) -&gt; laravel::Result&lt;()&gt; {
+        let podcast = Podcast::find_or_fail(self.podcast_id).await?;
+
+        // Process the uploaded podcast...
+
+        Ok(())
+    }
+}</code></pre>
+<p>Dispatching uses a method that <code>#[job]</code> generates for you, for example <code>ProcessPodcast { podcast_id: podcast.id }.dispatch().await?;</code>.</p>
+<p>In Laravel Go, a job is any struct with a <code>Handle(ctx context.Context) error</code> method:</p>
+<pre><code>package jobs
+
+import (
+    "context"
+
+    "go.laravel.com/model"
+
+    "app/models"
+    "app/store"
+)
+
+type ProcessPodcast struct {
+    PodcastID int64
+}
+
+func (j ProcessPodcast) Handle(ctx context.Context) error {
+    podcast, err := model.Find[models.Podcast](ctx, j.PodcastID)
+    if err != nil {
+        return err
+    }
+
+    return store.ProcessPodcast(ctx, podcast)
+}</code></pre>
+<p>and you push it onto the queue from a handler with <code>queue.Dispatch</code>:</p>
+<pre><code>if _, err := queue.Dispatch(r, jobs.ProcessPodcast{PodcastID: podcast.ID}); err != nil {
+    return web.Fail(err)
+}</code></pre>
+<p>Both support the database, Redis and Amazon SQS queue drivers. Rust also adds retries, job middleware, chains and batches, and Laravel Cloud's managed queues.</p>
+
+<h2>What's genuinely new</h2>
+<ul>
+  <li><strong>Durable workflows.</strong> Laravel calls these "brand new in Laravel". You write a multi-day process (send a welcome email, wait three days, check activity, follow up) as one function. Each step runs once and its result is saved, and the run can sleep for days or wait for a webhook without holding a worker, then resume across deploys and restarts. In PHP today you would stitch this together with delayed jobs and status columns.</li>
+  <li><strong>Compile-time guardrails (Rust).</strong> Column names, relationships, validated input, authorization and secrets are checked by the compiler. Relationships are never lazy-loaded behind your back, so the N+1 query problem has to be solved on purpose.</li>
+  <li><strong>Plain <code>net/http</code> (Go).</strong> A Laravel Go app is a standard Go <code>http.Handler</code>, and any existing <code>net/http</code> middleware plugs straight in. Concurrency helpers like <code>task.Both</code> run independent queries at the same time.</li>
+  <li><strong>Built for coding agents.</strong> New Go apps ship with <code>AGENTS.md</code>, <code>CLAUDE.md</code> and skills under <code>.agents/skills/</code>, and new Rust apps ship with agent skills too. The idea is that an AI assistant writes idiomatic framework code from day one instead of guessing.</li>
+  <li><strong>The familiar ecosystem.</strong> Inertia with React, Vue or Svelte, broadcasting through Reverb (Rust even includes a Reverb-compatible WebSocket server written in Rust), social login, feature flags, mail and testing helpers.</li>
+</ul>
+
+<h2>What about speed?</h2>
+<p>Laravel published numbers for Rust from its own benchmarks on Laravel Cloud, with the same app on the same instance size:</p>
+<div style="overflow-x:auto;margin:20px 0">
+<table style="width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);font-size:0.95rem">
+  <thead><tr style="background:var(--primary);color:#fff"><th style="padding:12px 16px;text-align:left">Measure</th><th style="padding:12px 16px;text-align:left">Laravel Rust</th><th style="padding:12px 16px;text-align:left">Laravel PHP</th></tr></thead>
+  <tbody>
+    <tr><td style="padding:10px 16px;border-top:1px solid var(--border)">Requests per second</td><td style="padding:10px 16px;border-top:1px solid var(--border)"><strong>1,774</strong></td><td style="padding:10px 16px;border-top:1px solid var(--border)">97</td></tr>
+    <tr><td style="padding:10px 16px;border-top:1px solid var(--border)">CPU at a steady 50 req/s</td><td style="padding:10px 16px;border-top:1px solid var(--border)"><strong>about 4%</strong></td><td style="padding:10px 16px;border-top:1px solid var(--border)">52%</td></tr>
+    <tr><td style="padding:10px 16px;border-top:1px solid var(--border)">Wake from scale-to-zero (median)</td><td style="padding:10px 16px;border-top:1px solid var(--border)"><strong>154 ms</strong></td><td style="padding:10px 16px;border-top:1px solid var(--border)">712 ms</td></tr>
+    <tr><td style="padding:10px 16px;border-top:1px solid var(--border)">Cold build on Cloud (median)</td><td style="padding:10px 16px;border-top:1px solid var(--border)">about 3 minutes</td><td style="padding:10px 16px;border-top:1px solid var(--border)"><strong>27 seconds</strong></td></tr>
+  </tbody>
+</table>
+</div>
+<p>That is where the "18 times faster" headline comes from. Keep two things in mind: these are Laravel's internal benchmarks, and most real apps spend their time waiting on the database and external APIs, not running framework code. The last row is the honest trade-off: Rust builds are much slower.</p>
+<p>For Go, the product page promises "massive throughput" and fast compiles (every request runs in its own goroutine and builds finish quickly), but at launch it didn't publish a comparable table. I'd wait for independent benchmarks before quoting a number.</p>
+
+<h2>Which one should a Laravel team try?</h2>
+<ul>
+  <li><strong>Stay on Laravel PHP</strong> for existing apps and most client work. It is fully supported, the ecosystem is huge, and there is no migration path to the new editions anyway.</li>
+  <li><strong>Try Laravel Go</strong> if you want a second language that the whole team can learn in days. Go is small, compiles fast, deploys as one binary and works with the standard library you'd find in any Go tutorial. It's a natural fit for APIs, background processing and services that handle lots of concurrent connections.</li>
+  <li><strong>Try Laravel Rust</strong> when raw performance, low memory and strict correctness matter most, and your team is willing to climb Rust's learning curve and wait for slower builds. The compile-time checks on authorization and routes are, for me, the most interesting idea in either release.</li>
+</ul>
+<p>These frameworks also change an old trade-off. Until now, adding Go or Rust to a Laravel shop meant a small hand-written service on the side, built from scratch. Now that service can have Laravel's routing, validation, queues and testing, and your team already knows the conventions.</p>
+
+<h2>What I'm going to try</h2>
+<p>My plan is to rebuild a small, self-contained piece of a real project in both editions: an AI feature that takes a document, queues it, calls a model and stores a validated result. It touches routing, validation, queues and an external API, which is exactly where I'd expect the differences to show. I'll write up what I find, including build times and how much of my Laravel PHP knowledge carried over.</p>
+<p>If you're weighing up Laravel PHP, Go or Rust for a new project, I'm happy to talk it through. <a href="../index.html#contact">Get in touch</a>.</p>
+
+<h3>Sources</h3>
+<ul>
+  <li><a href="https://laravel.com/blog/introducing-laravel-for-rust" target="_blank" rel="noopener">Laravel blog: Introducing Laravel Rust</a> (1 December 2026)</li>
+  <li><a href="https://laravel.com/blog/laravel-rust-and-laravel-cloud-for-every-framework" target="_blank" rel="noopener">Laravel blog: Laravel Rust is here, and Laravel Cloud now runs your framework</a> (benchmark figures)</li>
+  <li><a href="https://laravel.com/go" target="_blank" rel="noopener">Laravel Go</a> and <a href="https://laravel.com/go/docs/installation" target="_blank" rel="noopener">Laravel Go docs</a></li>
+  <li><a href="https://laravel.com/rust/docs/installation" target="_blank" rel="noopener">Laravel Rust docs</a></li>
+  <li><a href="https://www.infoq.com/news/2026/12/laravel-rust-beta/" target="_blank" rel="noopener">InfoQ: Laravel for Rust in public beta</a></li>
+  <li><a href="https://alternativeto.net/news/2026/12/one-day-after-rust-laravel-expands-beyond-php-with-first-beta-of-laravel-go/" target="_blank" rel="noopener">AlternativeTo: one day after Rust, Laravel ships the first beta of Laravel Go</a></li>
+</ul>
+          <!-- /article-body -->
+
+          <div class="author-box">
+            <img src="../img/main2-600.webp" alt="Utsav Karki" width="72" height="72" loading="lazy">
+            <div>
+              <h4>Utsav Karki</h4>
+              <p>MSc Computer Science student at Memorial University and Digital Systems &amp; Web Developer at Verisult, based in St. John's, NL. Incoming Teaching Assistant for COMP 2005 Software Engineering. I build AI and machine learning features into Laravel and Python applications. <a href="../index.html#contact">Work with me →</a></p>
+            </div>
+          </div>
+
+          <div class="share-section">
+            <h4>Share:</h4>
+            <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Futsavkarki.com.np%2Fblog%2Flaravel-rust-and-laravel-go.html" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a class="share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Futsavkarki.com.np%2Fblog%2Flaravel-rust-and-laravel-go.html&amp;text=Laravel%20Is%20Not%20Just%20PHP%20Anymore%3A%20A%20First%20Look%20at%20Laravel%20Rust%20and%20Laravel%20Go" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i> X</a>
+            <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Futsavkarki.com.np%2Fblog%2Flaravel-rust-and-laravel-go.html&amp;t=Laravel%20Is%20Not%20Just%20PHP%20Anymore%3A%20A%20First%20Look%20at%20Laravel%20Rust%20and%20Laravel%20Go" target="_blank" rel="noopener"><i class="fab fa-hacker-news"></i> HN</a>
+            <button class="share-btn" type="button" onclick="navigator.clipboard &amp;&amp; navigator.clipboard.writeText('https://utsavkarki.com.np/blog/laravel-rust-and-laravel-go.html').then(()=&gt;{this.innerHTML='&lt;i class=&quot;fas fa-check&quot;&gt;&lt;/i&gt; Copied'})"><i class="fas fa-link"></i> Copy link</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="related">
+      <div class="container wide">
+        <h2>Keep reading</h2>
+        <div class="related-grid">
+          <a class="related-card" href="laravel-llm-features.html">
+            <img src="../img/blog/laravel-llm-features.webp" alt="" width="1200" height="630" loading="lazy">
+            <span class="related-cat">Laravel</span>
+            <span class="related-title">LLM Features in Laravel That Don&#x27;t Break on a Bad Day</span>
+          </a>
+          <a class="related-card" href="ai-model-genealogy.html">
+            <img src="../img/blog/ai-model-genealogy.webp" alt="" width="1200" height="630" loading="lazy">
+            <span class="related-cat">AI / ML</span>
+            <span class="related-title">What 923,000 Hugging Face Models Reveal About How AI Gets Built</span>
+          </a>
+          <a class="related-card" href="vps-server-setup.html">
+            <img src="../img/blog/vps-setup.webp" alt="" width="1200" height="630" loading="lazy">
+            <span class="related-cat">DevOps</span>
+            <span class="related-title">Production VPS Setup: Ubuntu, Nginx, PHP-FPM, MariaDB</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Utsav Karki · Software Developer · St. John's, NL, Canada</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="https://github.com/utsav1o1" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/utsav-karki-5675021a4" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </footer>
+  <!-- Social Sidebar -->
+  <div class="social-sidebar">
+    <a href="https://www.linkedin.com/in/utsav-karki-5675021a4" target="_blank" rel="noopener" class="social-item" title="LinkedIn" aria-label="LinkedIn">
+      <i class="fab fa-linkedin-in"></i>
+    </a>
+    <a href="https://github.com/utsav1o1" target="_blank" rel="noopener" class="social-item" title="GitHub" aria-label="GitHub">
+      <i class="fab fa-github"></i>
+    </a>
+    <a href="https://www.peopleperhour.com/freelancer/technology-programming/utsav-karki-laravel-php-wordpress-javascript-jmqqyzx"
+      target="_blank" rel="noopener" class="social-item" title="PeoplePerHour" aria-label="PeoplePerHour">
+      <i class="fas fa-hourglass-half"></i>
+    </a>
+    <a href="mailto:utsavkarki244@gmail.com" class="social-item" title="Email me" aria-label="Email me">
+      <i class="fas fa-envelope"></i>
+    </a>
+  </div>
+</body>
+</html>

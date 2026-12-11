@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Certificates &amp; Courses | Utsav Karki</title>
   <meta name="description"
-    content="Certificates and courses completed by Utsav Karki, a full-stack software developer in St. John's, NL: machine learning, data engineering, Python, Cisco networking, IT support and more. Always learning.">
+    content="Certificates and courses completed by Utsav Karki, an AI/ML and Laravel developer in St. John's, NL: machine learning, data engineering, Python, Cisco networking, IT support, FIRST volunteer training and peer support. Always learning.">
   <meta name="author" content="Utsav Karki">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#1A3C34">
@@ -18,13 +18,13 @@
   <meta property="og:site_name" content="Utsav Karki">
   <meta property="og:title" content="Certificates &amp; Courses | Utsav Karki">
   <meta property="og:description"
-    content="Full-stack software developer, MSc CS student at Memorial University of Newfoundland. Experience, projects, skills and certificates.">
+    content="AI/ML and Laravel developer, MSc CS student at Memorial University of Newfoundland. Experience, projects, skills and certificates.">
   <meta property="og:url" content="https://utsavkarki.com.np/certificates.html">
   <meta property="og:image" content="https://utsavkarki.com.np/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Certificates &amp; Courses | Utsav Karki">
   <meta name="twitter:description"
-    content="Full-stack software developer, MSc CS student at Memorial University of Newfoundland.">
+    content="AI/ML and Laravel developer, MSc CS student at Memorial University of Newfoundland.">
   <meta name="twitter:image" content="https://utsavkarki.com.np/img/og-image.jpg">
 
   <script type="application/ld+json">
@@ -36,7 +36,7 @@
       "@type": "Person",
       "@id": "https://utsavkarki.com.np/#person",
       "name": "Utsav Karki",
-      "jobTitle": "Full-Stack Software Developer",
+      "jobTitle": "AI/ML and Laravel Developer",
       "email": "mailto:utsavkarki244@gmail.com",
       "address": { "@type": "PostalAddress", "addressLocality": "St. John's", "addressRegion": "NL", "addressCountry": "CA" },
       "worksFor": { "@type": "Organization", "name": "Verisult" },
@@ -45,6 +45,9 @@
         { "@type": "CollegeOrUniversity", "name": "Vedas College" }
       ],
       "hasCredential": [
+        { "@type": "EducationalOccupationalCredential", "name": "Provincial Peer Support Worker Training Curriculum", "recognizedBy": { "@type": "Organization", "name": "BCcampus" }, "url": "https://utsavkarki.com.np/img/bccampus-peer-support-worker.pdf" },
+        { "@type": "EducationalOccupationalCredential", "name": "Youth Protection", "recognizedBy": { "@type": "Organization", "name": "FIRST" }, "url": "https://utsavkarki.com.np/img/first-youth-protection.pdf" },
+        { "@type": "EducationalOccupationalCredential", "name": "Data Privacy for Event Volunteers 26/27", "recognizedBy": { "@type": "Organization", "name": "FIRST" }, "url": "https://utsavkarki.com.np/img/first-data-privacy-event-volunteers.pdf" },
         { "@type": "EducationalOccupationalCredential", "name": "Networking Basics", "recognizedBy": { "@type": "Organization", "name": "Cisco Networking Academy" }, "url": "https://utsavkarki.com.np/img/cisco-networking-basics.pdf" },
         { "@type": "EducationalOccupationalCredential", "name": "IT Customer Support Basics", "recognizedBy": { "@type": "Organization", "name": "Cisco Networking Academy" }, "url": "https://utsavkarki.com.np/img/cisco-it-customer-support-basics.pdf" },
         { "@type": "EducationalOccupationalCredential", "name": "AI and Data Engineering", "recognizedBy": { "@type": "Organization", "name": "Udacity" }, "url": "https://www.udacity.com/certificate/KY3MAACG" },
@@ -340,6 +343,10 @@
     .cert-foot a:hover { text-decoration: underline; }
 
     .cert.in-progress { border-style: dashed; background: transparent; }
+    .cert-thumb { display: block; margin: -2px 0 6px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff; }
+    .cert-thumb img { display: block; width: 100%; height: 150px; object-fit: cover; object-position: top; }
+    .cert-issuer-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .cert-badge { width: 40px; height: 40px; border-radius: 6px; }
 
     .refs { margin-top: 40px; text-align: center; font-size: 0.9rem; color: var(--text3); }
 
@@ -390,7 +397,7 @@
       <span class="nav-brand-text">utsav<span>1o1</span></span>
     </a>
     <a href="index.html#about" class="nav-link" aria-label="About"><i class="fas fa-user"></i> <span>About</span></a>
-    <a href="index.html#experience" class="nav-link" aria-label="Experience"><i class="fas fa-building"></i> <span>Experience</span></a>
+    <a href="research.html" class="nav-link" aria-label="Research"><i class="fas fa-flask"></i> <span>Research</span></a>
     <a href="cv.html" class="nav-link" aria-label="CV"><i class="fas fa-file-lines"></i> <span>CV</span></a>
     <a href="certificates.html" class="nav-link active" aria-current="page" aria-label="Certificates"><i class="fas fa-award"></i> <span>Certificates</span></a>
     <a href="projects.html" class="nav-link" aria-label="Projects"><i class="fas fa-layer-group"></i> <span>Projects</span></a>
@@ -412,12 +419,46 @@
           <h1 id="learning-title" style="font-size:clamp(2.6rem,6vw,4.2rem);line-height:1">Always <em>learning</em></h1>
         </div>
         <p>What I know today is a starting point, not a ceiling. Alongside client work and my degree, I keep taking
-          courses in new areas, from data engineering and machine learning to networking, IT support and sales. These are the ones I've
-          finished so far, and the list keeps growing.</p>
+          courses in new areas: machine learning and data engineering first, plus networking, IT support, sales,
+          and the volunteer and peer support training I do outside tech. These are the ones I've finished so far, and
+          the list keeps growing.</p>
       </div>
 
       <div class="cert-grid">
         <article class="cert">
+          <span class="cert-issuer">BCcampus · Peer Connect BC</span>
+          <h3>Provincial Peer Support Worker Training Curriculum</h3>
+          <p>All 16 modules of British Columbia's peer support curriculum: active listening, boundaries, trauma-informed and recovery-oriented support.</p>
+          <div class="cert-foot">
+            <span>Dec 2026</span>
+            <a href="img/bccampus-peer-support-worker.pdf" target="_blank" rel="noopener">View <i class="fas fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+        <article class="cert">
+          <span class="cert-issuer">FIRST Robotics · FIRST Training</span>
+          <h3>Youth Protection</h3>
+          <p>Required training for FIRST volunteers who work with students: safe conduct, recognising and reporting concerns.</p>
+          <div class="cert-foot">
+            <span>Nov 2026</span>
+            <a href="img/first-youth-protection.pdf" target="_blank" rel="noopener">View <i class="fas fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+        <article class="cert">
+          <span class="cert-issuer">FIRST Robotics · FIRST Training</span>
+          <h3>Data Privacy for Event Volunteers 26/27</h3>
+          <p>Handling participants' personal information correctly at FIRST events for the 2026/27 season.</p>
+          <div class="cert-foot">
+            <span>Nov 2026</span>
+            <a href="img/first-data-privacy-event-volunteers.pdf" target="_blank" rel="noopener">View <i class="fas fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+        <article class="cert">
+          <a class="cert-thumb" href="img/cisco-networking-basics.pdf" target="_blank" rel="noopener" aria-label="Open the Networking Basics certificate">
+            <picture><source type="image/webp" srcset="img/certificates/cisco-networking-basics.webp"><img src="img/certificates/cisco-networking-basics.jpg" width="720" height="481" loading="lazy" alt="Cisco Networking Academy certificate awarded to Utsav Karki for completing Networking Basics, 2 November 2026"></picture>
+          </a>
           <span class="cert-issuer">Cisco Networking Academy</span>
           <h3>Networking Basics</h3>
           <p>How networks work: IP addressing, Ethernet, wireless, routing basics and setting up a small network.</p>
@@ -428,7 +469,10 @@
         </article>
 
         <article class="cert">
-          <span class="cert-issuer">Cisco Networking Academy</span>
+          <a class="cert-thumb" href="img/cisco-it-customer-support-basics.pdf" target="_blank" rel="noopener" aria-label="Open the IT Customer Support Basics certificate">
+            <picture><source type="image/webp" srcset="img/certificates/cisco-it-customer-support-basics.webp"><img src="img/certificates/cisco-it-customer-support-basics.jpg" width="720" height="556" loading="lazy" alt="Cisco Networking Academy certificate of course completion for IT Customer Support Basics, awarded to Utsav Karki"></picture>
+          </a>
+          <div class="cert-issuer-row"><span class="cert-issuer">Cisco Networking Academy</span><img class="cert-badge" src="img/certificates/cisco-it-customer-support-badge.png" width="40" height="40" loading="lazy" alt="Cisco verified badge for IT Customer Support Basics"></div>
           <h3>IT Customer Support Basics</h3>
           <p>Help desk work: troubleshooting step by step, remote support, ticket records and common app issues.</p>
           <div class="cert-foot">

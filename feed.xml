@@ -3,8 +3,32 @@
   <channel>
     <title>Utsav Karki | Blog</title>
     <link>https://utsavkarki.com.np/blog.html</link>
-    <description>Web development, DevOps and freelancing notes by Utsav Karki.</description>
+    <description>AI and machine learning, Laravel, Go, Rust, DevOps and freelancing notes by Utsav Karki.</description>
     <language>en-ca</language>
+    <item>
+      <title>What 923,000 Hugging Face Models Reveal About How AI Gets Built</title>
+      <link>https://utsavkarki.com.np/blog/ai-model-genealogy.html</link>
+      <guid>https://utsavkarki.com.np/blog/ai-model-genealogy.html</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI / ML</category>
+      <description>A network study of the Hugging Face Hub: 923,370 models and 911,788 fine-tune, adapter, quantisation and merge links. Preferential attachment, bot farms, a one-week attention half-life and a fast-concentrating ecosystem.</description>
+    </item>
+    <item>
+      <title>LLM Features in Laravel That Don&#x27;t Break on a Bad Day</title>
+      <link>https://utsavkarki.com.np/blog/laravel-llm-features.html</link>
+      <guid>https://utsavkarki.com.np/blog/laravel-llm-features.html</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Laravel</category>
+      <description>A production pattern for AI features in Laravel: queued jobs, retries with backoff, shared rate limits, validated JSON output, content-hash caching and tests with Http::fake().</description>
+    </item>
+    <item>
+      <title>Laravel Is Not Just PHP Anymore: A First Look at Laravel Rust and Laravel Go</title>
+      <link>https://utsavkarki.com.np/blog/laravel-rust-and-laravel-go.html</link>
+      <guid>https://utsavkarki.com.np/blog/laravel-rust-and-laravel-go.html</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Laravel</category>
+      <description>Laravel now ships full-stack frameworks for Rust and Go. What the two betas are, routing, validation and queues side by side, the official benchmark numbers, and which one a Laravel team should try first.</description>
+    </item>
     <item>
       <title>PHP2Shell: The Two Critical PHP Vulnerabilities of October 2026 and How to Fix Them</title>
       <link>https://utsavkarki.com.np/blog/php2shell-critical-php-vulnerabilities.html</link>
