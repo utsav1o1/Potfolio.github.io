@@ -2,32 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://utsavkarki.com.np/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://utsavkarki.com.np/cv.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://utsavkarki.com.np/certificates.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://utsavkarki.com.np/projects.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://utsavkarki.com.np/blog.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://utsavkarki.com.np/research.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -104,5 +104,20 @@
     <loc>https://utsavkarki.com.np/blog/python-automation-scripts.html</loc>
     <lastmod>2026-05-10</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://utsavkarki.com.np/blog/local-businesses-without-website.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utsavkarki.com.np/blog/aeo-for-small-business.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utsavkarki.com.np/blog/viral-product-online-shop.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>

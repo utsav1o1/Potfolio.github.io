@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Utsav Karki | AI/ML &amp; Laravel Developer in St. John's, NL</title>
   <meta name="description"
-    content="Utsav Karki is an AI/ML and Laravel developer in St. John's, Newfoundland, Canada. MSc Computer Science student at Memorial University researching how AI models are built, and incoming Teaching Assistant for COMP 2005 Software Engineering. LLM features, machine learning, Laravel apps and Python data work for clients in Canada, the UK and beyond.">
+    content="AI/ML and Laravel developer in St. John's, Newfoundland. Websites, LLM features and SEO for clients in Canada and the UK. MSc student and TA at Memorial.">
   <meta name="author" content="Utsav Karki">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#1A3C34">
@@ -46,8 +46,8 @@
         "image": "https://utsavkarki.com.np/img/main1-web.jpg",
         "jobTitle": "AI/ML and Laravel Developer",
         "email": "mailto:utsavkarki244@gmail.com",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Memorial University of Newfoundland", "url": "https://www.mun.ca" },
         "alumniOf": [
-          { "@type": "CollegeOrUniversity", "name": "Memorial University of Newfoundland", "url": "https://www.mun.ca" },
           { "@type": "CollegeOrUniversity", "name": "Vedas College" }
         ],
         "address": {
@@ -56,9 +56,11 @@
           "addressRegion": "NL",
           "addressCountry": "CA"
         },
-        "knowsAbout": ["Machine learning", "Large language models", "Network science", "Laravel", "PHP", "Python", "pandas", "NetworkX", "TensorFlow", "scikit-learn", "Go", "Rust", "Next.js", "WordPress", "Linux server administration"],
+        "knowsAbout": ["Search engine optimization", "Answer engine optimization", "Machine learning", "Large language models", "Network science", "Laravel", "PHP", "Python", "pandas", "NetworkX", "TensorFlow", "scikit-learn", "Go", "Rust", "Next.js", "WordPress", "Linux server administration"],
         "sameAs": [
           "https://github.com/utsav1o1",
+          "https://www.instagram.com/growwith_karki/",
+          "https://www.facebook.com/profile.php?id=61598023615719",
           "https://www.linkedin.com/in/utsav-karki-5675021a4",
           "https://linkedin.com/in/utsav1o1",
           "https://www.peopleperhour.com/freelancer/technology-programming/utsav-karki-laravel-php-wordpress-javascript-jmqqyzx"
@@ -70,7 +72,8 @@
         "url": "https://utsavkarki.com.np/",
         "name": "Utsav Karki",
         "publisher": { "@id": "https://utsavkarki.com.np/#person" }
-      }
+      },
+      {"@type": "FAQPage", "@id": "https://utsavkarki.com.np/#faq", "mainEntity": [{"@type": "Question", "name": "Can you build a website for a small local business?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I'm based in St. John's and build websites for small businesses, from a single page with your services and a call button to a full online shop. I also look after sites once they're live, including updates, backups, speed and security."}}, {"@type": "Question", "name": "Do you only take on big projects?", "acceptedAnswer": {"@type": "Answer", "text": "No. Many of my long-term clients started with one small fix, such as a slow page, a broken form or a moved domain. I agree a fixed price with you before I start."}}, {"@type": "Question", "name": "Do you do SEO and AEO?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I fix page titles, descriptions, site speed, structured data and indexing problems, and help you write clear answers to the questions customers ask. That helps Google and AI tools like ChatGPT understand your business. Nobody can guarantee a ranking, and I won't promise one."}}, {"@type": "Question", "name": "Can you add AI features to my existing app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I add features such as summaries, classification, search and assistants to Laravel and Python applications, with queues, limits and checks so they keep working under real traffic."}}, {"@type": "Question", "name": "What do you do at Memorial University?", "acceptedAnswer": {"@type": "Answer", "text": "I'm an MSc Computer Science student studying how open AI models are built from each other. From January to April 2027 I'm also a Teaching Assistant for COMP 2005 Software Engineering, marking assignments and helping run exams."}}]}
     ]
   }
   </script>
@@ -1029,6 +1032,15 @@
       padding: 100px 0;
     }
 
+    .faq-list { max-width: 820px; display: grid; gap: 12px; }
+    .faq-list details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; }
+    .faq-list summary { cursor: pointer; display: flex; justify-content: space-between; gap: 16px; align-items: center; list-style: none; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--accent); }
+    .faq-list details[open] summary::after { content: "\2212"; }
+    .faq-list h3 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 1rem; letter-spacing: 0; }
+    .faq-list p { color: var(--text2); margin-top: 12px; }
+
     .section-label {
       display: inline-block;
       font-size: 0.75rem;
@@ -1872,7 +1884,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .contact-item i {
+    .contact-item i { flex-shrink: 0;
       width: 40px;
       height: 40px;
       background: rgba(14, 66, 51, 0.1);
@@ -2420,7 +2432,7 @@
             role-based access to protect patient data.</p>
           <span class="stack">Gemini API · Analytics dashboards · Vercel</span>
         </a>
-        <a class="ml-card" href="https://github.com/utsav1o1/Dog-Breed-Classification-Using-a-pre-trained-CNN-model" target="_blank" rel="noopener">
+        <a class="ml-card" href="https://github.com/utsav1o1/Dog-Breed-Classification-Using-a-pre-trained-CNN-model." target="_blank" rel="noopener">
           <span class="k">Deep learning</span>
           <h3>Dog Breed Classifier</h3>
           <p>Transfer-learning CNN at 95% accuracy. Best Machine Learning Project Award at the AWS Scholar Program,
@@ -2581,7 +2593,7 @@
           </div>
         </a>
 
-        <a href="https://willywonka.vip" target="_blank" rel="noopener" class="work-item">
+        <div class="work-item">
           <div class="work-image" style="background-image: url('img/projects_img/willywonka.webp'); background-size: cover; background-position: center;"></div>
           <div class="work-info">
             <span class="work-flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span>
@@ -2589,7 +2601,7 @@
             <p>Online competitions platform</p>
             <span class="work-stack">Next.js · Node.js · PM2</span>
           </div>
-        </a>
+        </div>
 
         <a href="https://www.solware.co.uk" target="_blank" rel="noopener" class="work-item">
           <div class="work-image" style="background-image: url('img/projects_img/solware.webp'); background-size: cover; background-position: center;"></div>
@@ -2621,7 +2633,7 @@
           </div>
         </a>
 
-        <a href="https://the-magnificent7.com" target="_blank" rel="noopener" class="work-item">
+        <div class="work-item">
           <div class="work-image" style="background-image: url('img/projects_img/the-magnificent7.webp'); background-size: cover; background-position: center;"></div>
           <div class="work-info">
             <span class="work-flag">🇮🇱</span>
@@ -2629,7 +2641,7 @@
             <p>Online backgammon club</p>
             <span class="work-stack">Laravel · MySQL</span>
           </div>
-        </a>
+        </div>
 
       </div>
 
@@ -2904,6 +2916,37 @@
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <span class="section-label">Questions</span>
+      <h2 class="section-title">Common Questions</h2>
+      <p class="section-subtitle">Short answers before you get in touch</p>
+      <div class="faq-list">
+        <details open>
+          <summary><h3>Can you build a website for a small local business?</h3></summary>
+          <p>Yes. I'm based in St. John's and build websites for small businesses, from a single page with your services and a call button to a full online shop. I also look after sites once they're live, including updates, backups, speed and security.</p>
+        </details>
+        <details>
+          <summary><h3>Do you only take on big projects?</h3></summary>
+          <p>No. Many of my long-term clients started with one small fix, such as a slow page, a broken form or a moved domain. I agree a fixed price with you before I start.</p>
+        </details>
+        <details>
+          <summary><h3>Do you do SEO and AEO?</h3></summary>
+          <p>Yes. I fix page titles, descriptions, site speed, structured data and indexing problems, and help you write clear answers to the questions customers ask. That helps Google and AI tools like ChatGPT understand your business. Nobody can guarantee a ranking, and I won't promise one.</p>
+        </details>
+        <details>
+          <summary><h3>Can you add AI features to my existing app?</h3></summary>
+          <p>Yes. I add features such as summaries, classification, search and assistants to Laravel and Python applications, with queues, limits and checks so they keep working under real traffic.</p>
+        </details>
+        <details>
+          <summary><h3>What do you do at Memorial University?</h3></summary>
+          <p>I'm an MSc Computer Science student studying how open AI models are built from each other. From January to April 2027 I'm also a Teaching Assistant for COMP 2005 Software Engineering, marking assignments and helping run exams.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact -->
   <section class="section contact-section" id="contact">
     <div class="container">
@@ -2977,6 +3020,13 @@
             </div>
           </div>
           <div class="contact-item">
+            <i class="fab fa-instagram"></i>
+            <div>
+              <h4>Grow With Karki</h4>
+              <p>Website tips and before-and-afters on <a href="https://www.instagram.com/growwith_karki/" target="_blank" rel="noopener" style="color:inherit">Instagram</a> and <a href="https://www.facebook.com/profile.php?id=61598023615719" target="_blank" rel="noopener" style="color:inherit">Facebook</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
             <i class="fas fa-clock"></i>
             <div>
               <h4>Timezone</h4>
@@ -3011,6 +3061,8 @@
               target="_blank" rel="noopener" aria-label="PeoplePerHour"><i class="fas fa-hourglass-half"></i></a>
             <a href="https://www.linkedin.com/in/utsav-karki-5675021a4" target="_blank" rel="noopener" aria-label="LinkedIn"><i
                 class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/growwith_karki/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61598023615719" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
           </div>
         </div>
         <div>
@@ -3190,6 +3242,12 @@
     <a href="https://www.peopleperhour.com/freelancer/technology-programming/utsav-karki-laravel-php-wordpress-javascript-jmqqyzx"
       target="_blank" rel="noopener" class="social-item" title="PeoplePerHour" aria-label="PeoplePerHour">
       <i class="fas fa-hourglass-half"></i>
+    </a>
+    <a href="https://www.instagram.com/growwith_karki/" target="_blank" rel="noopener" class="social-item" title="Instagram: @growwith_karki" aria-label="Instagram, Grow With Karki">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://www.facebook.com/profile.php?id=61598023615719" target="_blank" rel="noopener" class="social-item" title="Facebook: Grow With Karki" aria-label="Facebook, Grow With Karki">
+      <i class="fab fa-facebook-f"></i>
     </a>
     <a href="mailto:utsavkarki244@gmail.com" class="social-item" title="Email me" aria-label="Email me">
       <i class="fas fa-envelope"></i>
