@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /test.html
 Disallow: /header.html
+Allow: /html/contact.html
+Allow: /html/projects.html
 Disallow: /html/
 Disallow: /components/
 Disallow: /docs/
